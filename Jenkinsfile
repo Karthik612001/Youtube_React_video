@@ -10,14 +10,14 @@ pipeline {
 
         stage('Build React App') {
             steps {
-                sh 'npm install'
-                sh 'npm run build'
+                bat 'npm install'
+                bat 'npm run build'
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t youtube-demo .'
+                bat 'docker build -t youtube-demo .'
             }
         }
     }
