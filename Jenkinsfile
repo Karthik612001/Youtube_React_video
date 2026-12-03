@@ -25,7 +25,7 @@ pipeline {
             steps {
                 bat 'docker stop youtube-container || exit /b 0'
                 bat 'docker rm youtube-container || exit /b 0'
-                bat 'docker run -d -p 8080:8080 --name youtube-container youtube-demo'
+                bat 'docker run -d -p 8080:80 --name youtube-container youtube-demo'
             }
         }
     }
