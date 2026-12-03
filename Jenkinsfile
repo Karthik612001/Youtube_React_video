@@ -20,5 +20,13 @@ pipeline {
                 bat 'docker build -t youtube-demo .'
             }
         }
+
+        stage('Run Docker Container') {
+            steps {
+                bat 'docker stop youtube-container || exit /b 0'
+                bat 'docker rm youtube-container || exit /b 0'
+                bat 'docker run -d -p 8080:8080 --name youtube-container youtube-demo'
+            }
+        }
     }
 }
