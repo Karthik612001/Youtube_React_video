@@ -28,5 +28,12 @@ pipeline {
                 bat 'docker run -d -p 8081:80 --name youtube-container youtube-demo'
             }
         }
+        stage('SonarQube Analysis') {
+          steps {
+        withSonarQubeEnv('SonarQube') {
+            bat 'sonar-scanner'
+                }
+           }
+       }
     }
 }
