@@ -41,6 +41,17 @@ pipeline {
             }
         }
 
+        stage('Push to Docker Hub') {
+            steps {
+                script {
+                    docker.withRegistry('https://index.docker.io/v1/', 'dockerhub-credentials') {
+                        bat 'docker tag youtube-demo karthik612001/youtube-demo:latest'
+                        docker.image('karthik612001/youtube-demo').push('latest')
+                    }
+                }
+            }
+        }
+
         stage('Run Docker Container') {
             steps {
                 bat 'docker stop youtube-container || exit /b 0'
@@ -50,3 +61,4 @@ pipeline {
         }
     }
 }
+
