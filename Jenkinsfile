@@ -29,11 +29,14 @@ pipeline {
             }
         }
         stage('SonarQube Analysis') {
-          steps {
+    steps {
         withSonarQubeEnv('my-jenkins-devops') {
-            bat 'sonar-scanner'
-                }
-           }
-       }
+            script {
+                def scannerHome = tool 'SonarScanner'
+                bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
+            }
+        }
+    }
+}
     }
 }
