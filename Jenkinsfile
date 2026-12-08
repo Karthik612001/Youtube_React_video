@@ -30,7 +30,7 @@ pipeline {
         }
         stage('SonarQube Analysis') {
           steps {
-        withSonarQubeEnv('SonarQube') {
+        withSonarQubeEnv('my-jenkins-devops') {
             bat 'sonar-scanner'
                 }
            }
